@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>nadhem — نظّم · Gestion de projet étudiant</title>
+    <meta name="description" content="nadhem : Kanban, charte SMART, planning et chemin critique, risques et santé du projet pour les équipes étudiantes et leurs enseignants." />
+    <meta name="theme-color" content="#FDF9FC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12060F" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Typographies : Clash Display (titres) + Satoshi (texte) via Fontshare, JetBrains Mono (chiffres/dates) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@500;700&display=swap" />
+
+    <!-- Applique le thème avant le premier rendu (évite le flash). Clé partagée avec src/store/ui.ts -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem("nadhem-theme") || "system";
+          var dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.classList.toggle("dark", dark);
+          root.classList.remove("no-js");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>nadhem nécessite JavaScript pour fonctionner.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

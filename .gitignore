@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+application-local.properties
+
+# Java / Maven
+target/
+.idea/
+*.iml
+
+# Node
+node_modules/
+dist/
